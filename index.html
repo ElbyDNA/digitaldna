@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigitalDNA — Développeur Web</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --accent: #ea580c;
+      --accent2: #fb923c;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --border: #1e1e2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .logo-text span { color: var(--accent2); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover { color: var(--accent2); }
+
+    /* ===== HERO ===== */
+    #accueil {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #accueil::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(234,88,12,0.12) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(234,88,12,0.1);
+      border: 1px solid rgba(234,88,12,0.3);
+      color: var(--accent2);
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    .hero-title .normal { color: var(--text); }
+
+    .hero-title .orange {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title .outline {
+      -webkit-text-stroke: 1.5px rgba(251,146,60,0.4);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .hero-sub strong { color: var(--accent2); font-weight: 600; }
+
+    .hero-urgency {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      letter-spacing: 1px;
+    }
+
+    .hero-urgency span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      padding: 0.9rem 2.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      display: inline-block;
+      letter-spacing: 1px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(234,88,12,0.4);
+    }
+
+    .btn-secondary {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--muted);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover { color: var(--text); border-color: var(--text); }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      color: var(--accent2);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(234,88,12,0.1);
+    }
+
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .service-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ===== PROJETS ===== */
+    .coming-soon {
+      text-align: center;
+      padding: 4rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== TEMOIGNAGES ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .stars { color: var(--accent); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 3px; }
+
+    .testimonial-card blockquote {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      background: rgba(234,88,12,0.15);
+      border: 1px solid rgba(234,88,12,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    .author-info strong { display: block; font-size: 0.9rem; font-weight: 600; }
+    .author-info span { font-size: 0.8rem; color: var(--muted); }
+
+    .testimonial-empty {
+      text-align: center;
+      padding: 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* ===== A PROPOS ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-badge {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      transition: border-color 0.2s;
+    }
+
+    .skill-badge:hover { border-color: var(--accent); }
+
+    .about-visual {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .about-visual h3 { font-size: 1.2rem; margin-bottom: 0.3rem; font-weight: 700; }
+    .about-visual p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ===== CONTACT ===== */
+    #contact { text-align: center; }
+
+    .contact-box {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+
+    .btn-submit {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      letter-spacing: 1px;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(234,88,12,0.4);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .social-links { display: flex; gap: 1.5rem; }
+
+    .social-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover { color: var(--accent2); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      footer { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="logo" href="#accueil">
+      <!-- Logo ADN Numérique -->
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Brin gauche de l'hélice -->
+        <path d="M10 4 C10 10, 26 10, 26 18 C26 26, 10 26, 10 32" stroke="#ea580c" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Brin droit de l'hélice -->
+        <path d="M26 4 C26 10, 10 10, 10 18 C10 26, 26 26, 26 32" stroke="#fb923c" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Liaisons numériques (points) -->
+        <circle cx="18" cy="8" r="2" fill="#ea580c"/>
+        <circle cx="18" cy="14" r="1.5" fill="#fb923c" opacity="0.7"/>
+        <circle cx="18" cy="18" r="2" fill="#ea580c"/>
+        <circle cx="18" cy="22" r="1.5" fill="#fb923c" opacity="0.7"/>
+        <circle cx="18" cy="28" r="2" fill="#ea580c"/>
+        <!-- Points décoratifs numériques -->
+        <rect x="9" y="7" width="2" height="2" fill="#fb923c" opacity="0.5"/>
+        <rect x="25" y="7" width="2" height="2" fill="#fb923c" opacity="0.5"/>
+        <rect x="9" y="27" width="2" height="2" fill="#fb923c" opacity="0.5"/>
+        <rect x="25" y="27" width="2" height="2" fill="#fb923c" opacity="0.5"/>
+      </svg>
+      <span class="logo-text">Digital<span>DNA</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="accueil">
+    <div class="hero-tag">
+      <div class="hero-dot"></div>
+      Disponible pour de nouveaux projets
+    </div>
+    <h1 class="hero-title">
+      <div class="normal">Votre site web,</div>
+      <div class="orange">Fait pour vendre.</div>
+      <div class="outline">Pas pour décorer.</div>
+    </h1>
+    <p class="hero-sub">
+      Je crée des sites <strong>rapides, modernes et sur mesure</strong> qui transforment vos visiteurs en clients.<br>Résultat garanti ou on recommence.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Démarrer mon projet →</a>
+      <a href="#projets" class="btn-secondary">Voir mes réalisations</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-tag">Ce que je fais</p>
+    <h2 class="section-title">Services</h2>
+    <p class="section-desc">Des solutions adaptées à chaque besoin, du site vitrine simple au projet e-commerce complet.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🖥️</div>
+        <h3>Site Vitrine</h3>
+        <p>Présentation professionnelle de votre activité — restaurant, artisan, professionnel libéral. Design moderne, rapide et responsive.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>Site E-commerce</h3>
+        <p>Boutique en ligne avec paiement sécurisé, gestion des produits et commandes. Prêt à vendre dès le lancement.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Optimisation</h3>
+        <p>Amélioration des performances, du SEO et de l'expérience utilisateur de vos sites existants.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <p class="section-tag">Mon travail</p>
+    <h2 class="section-title">Projets</h2>
+    <p class="section-desc">Mes réalisations récentes — chaque projet est unique et pensé pour atteindre des objectifs concrets.</p>
+    <div class="coming-soon">
+      <div style="font-size:3rem;margin-bottom:1rem;">🚧</div>
+      <h3 style="margin-bottom:0.5rem;">Projets en cours de construction</h3>
+      <p>Les premières réalisations arrivent bientôt. Revenez vite !</p>
+    </div>
+  </section>
+
+  <!-- TEMOIGNAGES -->
+  <section id="temoignages">
+    <p class="section-tag">Ce qu'ils disent</p>
+    <h2 class="section-title">Témoignages</h2>
+    <p class="section-desc">Ce que mes clients disent de mon travail.</p>
+    <div class="testimonial-empty">
+      ⭐ Les premiers avis clients arrivent bientôt
+    </div>
+  </section>
+
+  <!-- A PROPOS -->
+  <section id="apropos">
+    <p class="section-tag">Qui suis-je</p>
+    <h2 class="section-title">À propos</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Je m'appelle Elby, développeur web indépendant passionné par la création d'expériences digitales modernes et efficaces.</p>
+        <p>Mon approche : comprendre les besoins de chaque client pour livrer un site qui leur ressemble vraiment — beau, rapide, et qui atteint ses objectifs.</p>
+        <p>En dehors du dev, je suis passionné par les nouvelles technologies et l'innovation digitale.</p>
+        <div class="skills-list">
+          <span class="skill-badge">HTML / CSS</span>
+          <span class="skill-badge">JavaScript</span>
+          <span class="skill-badge">Python</span>
+          <span class="skill-badge">React</span>
+          <span class="skill-badge">UI Design</span>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="avatar">E</div>
+        <h3>Elby</h3>
+        <p>Développeur Web Indépendant</p>
+        <br>
+        <p style="font-size:0.85rem;">📍 France</p>
+        <p style="font-size:0.85rem;margin-top:0.3rem;">✉️ elbypro@proton.me</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-tag">Travaillons ensemble</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-box">
+      <p style="color:var(--muted)">Un projet en tête ? Décrivez-le moi, je vous réponds sous 24h.</p>
+      <form class="contact-form">
+        <input type="text" placeholder="Votre nom" required />
+        <input type="email" placeholder="Votre email" required />
+        <input type="text" placeholder="Sujet du projet" />
+        <textarea placeholder="Décrivez votre projet..."></textarea>
+        <button type="submit" class="btn-submit">Envoyer le message →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 DigitalDNA — Développeur Web Indépendant</span>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>
